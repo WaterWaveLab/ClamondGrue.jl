@@ -11,6 +11,8 @@ Construct a `16 × 16` rectangular periodic domain of side lengths `(2π, 3π)` 
 
 [tut_crossing-1](@example)
 
+[Each arrow ends at a wavevector. The horizontal and vertical components equal the first integer index and two thirds of the second. The strongest component sets the reference period.](@drawing:sea_directions)
+
 ## Compare staggered, subtracted, and Fourier-expanded quadratures
 
 On an exact two-dimensional crossed harmonic velocity potential over a doubly periodic elevation, compare the three plane quadrature rules of [Fructus2005](@cite) and [Wang2015c](@cite): standard half-cell staggered trapezoidal quadrature (`:staggered`), local angular singularity subtraction inside the disk of radius `ρ` (`:subtracted`, [prop-angular-taper](@manual)), and paired spectral convolutions of orders four through seven (`:expanded` with `terms = 1` and `terms = 2`, [thm-fourier-pairs](@manual)). Each stage sharpens the accuracy by an order of magnitude or more.
@@ -23,13 +25,17 @@ Shortening the local spatial integration window to half-widths `(L₁/4, L₂/4)
 
 [tut_crossing-3](@example)
 
+[The same short window gives very different flux errors on the crossed harmonic. Moving two pairs into Fourier space reduces the largest absolute error by more than five orders of magnitude compared with subtraction alone.](@drawing:window_pairs)
+
 ## Verify a four-component crossing sea against independent data
 
 Advance the four-component sea at depth `d = 0.8` over one reference period `P`, checking both elevation and zero-mean potential at all four quarter-period snapshots against an independent high-order surface-expansion reference without phase alignment. Remember that `P` is the linear period of the first component rather than an exact nonlinear recurrence time, so comparing against the initial condition would measure physical dispersion rather than solver error.
 
 [tut_crossing-4](@example)
 
-[Five elevation snapshots of the four-component finite-depth crossing sea over one reference period drawn on a common diverging height scale.](@drawing:crossing)
+[The four components on sixteen nodes per direction drift out of phase over one reference period. Navy marks crests and wine marks troughs. The online trace records elevation at the lower left corner.](@animation:crossing_motion)
+
+[A separate calculation on twenty-four native nodes per direction shows the same sea at quarter periods. All five maps share one elevation scale.](@drawing:crossing)
 
 ## Check tail convergence and streaming parity
 

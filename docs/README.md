@@ -33,6 +33,10 @@ python3 -B docs/plots/draw.py
 
 The script uses only the local CSV files. The first line of each file is a comment beginning with `#` and the second line gives the column names. Retain the source precision when recomputing the summaries. The reported profile errors are maximum absolute differences divided by the maximum absolute reference value. Centre the potential before comparing it and leave the wave phase unchanged. The flux errors in the harmonic tests are absolute. The calculations use dimensionless variables with unit gravity. The symbol `P` denotes the period of the reference wave.
 
+## Reproduce the tutorial sequences
+
+Run `make figures` to draw the saved measurements and recompute the tutorial figures. The [trajectory program](plots/trajectories.jl) reads the worked examples and writes intermediate tables in `docs/data/frames/`. The [tutorial plots](plots/tutorials.py) use the same samples in each GIF and its printable SVG. The renderer also needs Pillow and uses gifsicle for compression when available. It imports `house_style.py` from the installed WaveTimeSteppers library. Set `HOUSE_STYLE` to the folder containing that module to use a local copy.
+
 ## Read the measurements
 
 **Steady waves.** The [profile](data/geometry.csv) gives one period of the finite-depth wave on 256 equally spaced points. The drawing marks a subset of those points to illustrate padding. The [steady cases](data/stokes.csv) use the conformal method of [Clamond and Dutykh](https://doi.org/10.1017/jfm.2018.208). The first four error columns of the Stokes table compare the [explicit approximations](data/explicit.csv) of [Clamond and Grue](https://doi.org/10.1017/S0022112001006000) and the full flux at 128 nodes, summing all periodic images. The full solve uses a relative defect tolerance of `10⁻¹³`. The explicit formulas require deep water. The last column reports the [one-period elevation error](data/period.csv) on 64 nodes. These runs use adaptive Lawson Cash–Karp steps starting at `P/32` with ceiling `P/8`, relative tolerance `10⁻⁷` and flux tolerance `10⁻¹²`. The energy column records the signed relative change.

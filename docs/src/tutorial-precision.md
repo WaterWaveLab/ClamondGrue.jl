@@ -11,6 +11,8 @@ Because [`Grid`](@ref), [`State`](@ref), and [`ClamondGrueProblem`](@ref) are pa
 
 [tut_precision-1](@example)
 
+[The left panel locates the surface, the first sampling line and the flat bed. The right panel gives the potential prescribed on the curved surface. Both plots use the same horizontal coordinate.](@drawing:harmonic_graph)
+
 ## Solve an ultra-thin two-dimensional layer without bed-series overflow
 
 When the water layer becomes extremely shallow (`d = 10⁻⁷`, wave amplitude `0.4 × 10⁻⁷`), naive absolute cutoffs on the separated bed series can silently drop nonzero corrections. ClamondGrue enforces a sharpened relative-and-absolute Lagrange remainder test around the effective mean depth ([thm-bed-remainder](@manual)) and switches automatically to the algebraically cancelled Fourier bed operator (`bed = :fourier`), achieving `10⁻¹⁴` flux accuracy even at `d = 10⁻⁷`.
@@ -25,11 +27,15 @@ On a steep two-dimensional profile (`kH/2 = 0.35`) with two paired Fourier convo
 
 [Steep two-dimensional flux convergence showing ordinary Float64 cancellation stalling versus selective Double64 paired convolutions restoring full accuracy.](@drawing:conditioning)
 
-## Reconstruct exact subsurface velocities, accelerations, and dynamic pressure
+## Check subsurface velocity and dynamic pressure
 
 Once the surface flux ``V`` is solved, `subsurface_velocity` and `subsurface_kinematics` evaluate the interior velocity ``(U, w)``, material acceleration ``(a_x, a_z)``, and dynamic pressure ``p_d = -\rho(\phi_t + (U^2 + w^2)/2)`` at arbitrary interior query points using the exact periodic Cauchy integral and Schwarz reflection in one dimension, see [thm-subsurface-1d](@manual), and the gauge-free periodic Green expansion below the lowest trough in two dimensions, see [thm-subsurface-2d](@manual). Points lying directly on the impermeable bed satisfy `w = 0` to machine precision, while any target strictly above the free surface raises a `DomainError`.
 
 [tut_precision-4](@example)
+
+[The scan returns to the fixed field of Step 1, with depth 0.8. Each frame shows both velocity components along one horizontal line. As the line descends to the bed, the vertical motion vanishes while the horizontal motion persists.](@animation:depth_scan)
+
+[Each point gives the largest absolute value of one velocity component along a horizontal line. Only the vertical velocity vanishes everywhere at depth 0.8.](@drawing:bed_velocity)
 
 ## Escalate precision through WaterWaveBase
 

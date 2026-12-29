@@ -3,3 +3,4 @@
 !/data/
 !/data/*.csv
 __pycache__/
+/data/frames/

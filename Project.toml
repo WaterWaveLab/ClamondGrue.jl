@@ -2,7 +2,7 @@
 name = "ClamondGrue"
 uuid = "630d4e9e-f302-4567-8914-e453befcafca"
 authors = ["Dr. Denys Dutykh <contact@waterwavelab.org>"]
-version = "0.1.0"
+version = "0.1.1"
 license = "AGPL-3.0-only"
 
 [deps]

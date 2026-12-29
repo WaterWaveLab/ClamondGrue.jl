@@ -11,6 +11,8 @@ Load the deep-water steep Stokes wave of steepness `kH/2 = 0.2985` studied in [F
 
 [tut_cutoff-1](@example)
 
+[The wave should recover its initial shape after fifteen periods. Short ripples then cover the sharply truncated surface even though the gross crest height still looks plausible. Symbols mark alternate nodes.](@drawing:steep_profile)
+
 ## Confirm clean single-period propagation under sharp projection
 
 Advancing the steep wave through a single travelling period with standard double-padded truncation (`projection = :padded`) and 128 Lawson Cash–Karp steps produces an elevation error near `3 × 10⁻⁹` and relative energy drift below `10⁻⁸`. Looking only at one period gives no hint of the high-wavenumber instability waiting just beyond the truncation cutoff.
@@ -23,11 +25,15 @@ Continuing the exact same `:padded` integration to fifteen periods exposes the s
 
 [tut_cutoff-3](@example)
 
+[The shaded band contains modes 24 through 31. Twice the largest Fourier modulus in this band gives the reported tail amplitude. The tail grows under sharp projection and stays small with the extended trace.](@animation:cutoff_growth)
+
 ## Restore accuracy with the extended potential trace
 
 Switching to `projection = :good` evaluates the good unknown `ψ* = ψ + Q(w_low η)` of [Lannes2005](@cite), Remark 3.21, where `w_low` is the lower half-band of the surface vertical velocity, before solving the second boundary integral step. Over the exact same fifteen periods and time step, relative elevation error falls back to [steepGood15](@number) and the top-quarter spectral tail remains below `10⁻⁸`. In the long-time experiment shown in [fig-return](@manual), this extended trace carries the same wave through one thousand periods forward and back to the start.
 
 [tut_cutoff-4](@example)
+
+[The surface errors use the translating reference with no fitted phase shift. After fifteen periods the sharp projection misses the profile by almost twelve per cent while the energy changes by only about one part in a hundred thousand.](@drawing:cutoff_errors)
 
 ## Distinguish energy projection from true spatial resolution
 

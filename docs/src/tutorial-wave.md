@@ -11,9 +11,13 @@ Start with a 20 m periodic channel of water depth 2.5 m under standard gravity `
 
 [tut_wave-1](@example)
 
+[The crest starts at the periodic seam. The surface potential reaches its maximum five metres farther along the channel. This quarter-wavelength offset sets the direction of travel.](@drawing:channel_start)
+
+[The crest moves five metres to the right in a quarter period. The dashed line marks the mean surface. The vertical scale shows only the uppermost part of the water column.](@animation:channel_crest)
+
 ## Propagate an exact finite-depth Stokes wave
 
-Next load the independent 64-node finite-depth steady Stokes wave computed via the conformal method of [Clamond2018b](@cite), pp. 502–503, and advance it through one exact travelling period `P = 2π/c` using adaptive Lawson Cash–Karp integration following [Lawson1967](@cite), [Cash1990](@cite), and [Clamond2007](@cite). Removing only the arbitrary spatial mean of the potential before comparison, elevation returns within `2.96 × 10⁻⁸` and centred potential within `1.97 × 10⁻⁸`, while total energy drift stays near `1.17 × 10⁻⁸`.
+Switch to a channel of length `2π` and load the independent 64-node finite-depth steady Stokes wave computed via the conformal method of [Clamond2018b](@cite), pp. 502–503, and advance it through one exact travelling period `P = 2π/c` using adaptive Lawson Cash–Karp integration following [Lawson1967](@cite), [Cash1990](@cite), and [Clamond2007](@cite). Removing only the arbitrary spatial mean of the potential before comparison, elevation returns within `2.96 × 10⁻⁸` and centred potential within `1.97 × 10⁻⁸`, while total energy drift stays near `1.17 × 10⁻⁸`.
 
 [tut_wave-2](@example)
 
@@ -28,6 +32,8 @@ Two silent pitfalls catch newcomers importing measured or synthetic data into a 
 Doubling the native grid to 32 nodes moves mode 8 strictly inside the retained band `|j| ⩽ 15` and recovers the cosine signal to machine precision. For a wet surface whose mean elevation lies near the bed (`d = 1.0`, `η = -0.99`, leaving an effective water layer `d_eff = 0.01`), ClamondGrue shifts the spatial mean elevation directly into the effective finite depth inside the boundary integral solver ([thm-shifted-mean](@manual)), recovering the exact flat-layer flux `k tanh(k d_eff) ψ` in zero nonlinear iterations to machine precision.
 
 [tut_wave-4](@example)
+
+[Squares show samples of the same cosine on two grids. The stored values marked by circles vanish on sixteen nodes and recover all eight oscillations on thirty-two nodes.](@drawing:mode_eight)
 
 ## Check potential gauge invariance and physical invariants
 
