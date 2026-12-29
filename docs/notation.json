@@ -1,0 +1,25 @@
+{
+  "waves": [
+    ["η", "Surface elevation above the still-water level", "m"],
+    ["ψ", "Velocity potential evaluated at the surface", "m²/s"],
+    ["V", "Outward flux per unit horizontal area, equal to the elevation rate", "m/s"],
+    ["s", "Horizontal gradient of the elevation", "1"],
+    ["u", "Horizontal gradient of the surface potential", "m/s"],
+    ["U", "Horizontal fluid velocity at the surface, u − w s", "m/s"],
+    ["w", "Upward fluid velocity at the surface", "m/s"],
+    ["d", "Still-water depth above the flat bed", "m"],
+    ["g", "Magnitude of gravitational acceleration", "m/s²"],
+    ["ρ", "Constant fluid density", "kg/m³"],
+    ["L", "Horizontal period in each direction", "m"],
+    ["k", "Angular wavenumber or horizontal wave vector", "rad/m"],
+    ["K", "Fourier multiplier by wavenumber magnitude", "1/m"],
+    ["G_0", "Flat-surface flux operator with symbol K tanh(Kd)", "1/m"],
+    ["E", "Bed reflection multiplier exp(−2Kd), zero in deep water", "1"],
+    ["ℋ", "Mean mechanical energy per unit density and horizontal area", "m³/s²"],
+    ["I", "Mean horizontal impulse per unit density and horizontal area", "m²/s"],
+    ["χ", "Time derivative of the potential at a fixed point in the fluid", "m²/s²"],
+    ["p_d", "Pressure relative to atmospheric and still-water hydrostatic pressure", "Pa"],
+    ["λ_i", "Half-width of the integration window in direction i", "m"],
+    ["ρ_d", "Radius of the disk used for angular subtraction", "m"]
+  ]
+}

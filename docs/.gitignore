@@ -1,0 +1,5 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+/build/
+!/data/
+!/data/*.csv
+__pycache__/

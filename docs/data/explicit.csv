@@ -1,0 +1,14 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+wave,formula,flux_rel
+deep,quadratic,0.0026176515453115493
+deep,cubic,8.649781493369482e-5
+deep,quartic,6.48113803292328e-6
+table21,quadratic,0.013179846178766944
+table21,cubic,0.000781995623705243
+table21,quartic,0.00014332798176909794
+table35,quadratic,0.0487023475946609
+table35,cubic,0.0023841913646593495
+table35,quartic,0.0016702950144894674
+fructus,quadratic,0.031176293279038918
+fructus,cubic,0.001944008000315999
+fructus,quartic,0.0007178875817848595

@@ -1,0 +1,76 @@
+[
+  {
+    "key": "surface",
+    "name": "The full equations on the surface",
+    "equation": "\\begin{aligned} \\eta_t &= V = G(\\eta)\\psi \\\\ \\psi_t &= -g\\eta - \\frac{1}{2}\\lvert\\nabla\\psi\\rvert^2 + \\frac{(V+\\nabla\\eta\\cdot\\nabla\\psi)^2}{2(1+\\lvert\\nabla\\eta\\rvert^2)} \\end{aligned}",
+    "symbols": [
+      ["η", "Free-surface elevation", "m"],
+      ["ψ", "Velocity potential evaluated on the moving surface", "m²/s"],
+      ["t", "Time", "s"],
+      ["V", "Normal flux per unit horizontal area", "m/s"],
+      ["G", "Dirichlet–Neumann operator for the current surface and bed", "1/m"],
+      ["g", "Gravitational acceleration", "m/s²"],
+      ["d", "Still-water depth", "m"]
+    ],
+    "describes": "The surface rises at the local flux rate. Solving Laplace’s equation in the fluid determines this flux from the elevation and the surface potential. The gradient in the second equation differentiates the surface trace horizontally.",
+    "assumes": "The flow is incompressible, inviscid and irrotational. The periodic surface is a smooth graph over a line or a plane. Gravity acts under constant atmospheric pressure without surface tension. The flat bed is impermeable at depth d, or the velocity decays at infinite depth.",
+    "suits": "Use the full equations to follow finite-amplitude waves, including interactions between waves travelling in different directions. Stop before the graph overturns or touches the bed.",
+    "conserves": "The continuous equations conserve mean elevation, horizontal impulse and total mechanical energy. Compare the computed values under grid and time-step refinement.",
+    "solutions": "Still water is an equilibrium. Periodic travelling waves provide a nonlinear test. The family introduced by [Stokes1847](@cite) is computed here by the conformal method of [Clamond2018b](@cite).",
+    "source": "The surface variables follow [Zakharov1968](@cite). The Dirichlet–Neumann formulation is developed in [Craig1993](@cite) and [Lannes2013](@cite). The integral equations follow [Clamond2001](@cite) on a line and [Fructus2005](@cite) on a plane.",
+    "use": "Construct `p = ClamondGrueProblem(box)` and `y = state(p, eta, psi)`. Evaluate the flux with `normal(p, y)`, the rates with `rhs(p, y)` and a trajectory with `advance(p, y, duration; dt = step)`.",
+    "covers": ["ClamondGrueProblem", "normal", "rhs", "advance"]
+  },
+  {
+    "key": "small",
+    "name": "Small waves at any depth",
+    "equation": "\\begin{aligned} G_0 &= \\lvert k\\rvert\\tanh(\\lvert k\\rvert d) \\\\ \\omega^2 &= g G_0 \\\\ \\exp(tL) &= \\cos(\\omega t) I + \\frac{\\sin(\\omega t)}{\\omega} L \\\\ \\hat{\\psi}_0(t) &= \\hat{\\psi}_0(0) - g t \\hat{\\eta}_0(0) \\end{aligned}",
+    "symbols": [
+      ["k", "Angular wavenumber or wave vector", "rad/m"],
+      ["d", "Still-water depth", "m"],
+      ["g", "Gravitational acceleration", "m/s²"],
+      ["G₀", "Symbol of the flat-surface flux operator", "1/m"],
+      ["ω", "Nonnegative angular frequency", "rad/s"],
+      ["t", "Time interval", "s"],
+      ["L", "Linear generator on the elevation and potential pair", "1/s"],
+      ["I", "Identity on the pair", "1"],
+      ["η̂₀", "Zero Fourier coefficient of elevation", "m"],
+      ["ψ̂₀", "Zero Fourier coefficient of surface potential", "m²/s"]
+    ],
+    "describes": "Each Fourier mode evolves independently. The generator maps the pair (η, ψ) to (G₀ψ, −gη). Its square equals −ω² times the identity, which gives the exact propagator.",
+    "assumes": "Linearise about still water with a flat impermeable bed or infinite depth. In deep water the symbol equals the wavenumber magnitude. The spatial mean is stationary in elevation at every depth.",
+    "suits": "Use this solution to predict a wave period or check the phase of a small wave. The nonlinear time integrators also use it between stages.",
+    "conserves": "The linear flow preserves the mean elevation and the quadratic wave energy. A nonzero mean elevation produces a uniform drift in the potential.",
+    "solutions": "Each nonzero mode oscillates with period 2π/ω. At zero frequency the sine quotient has limit t, so the final line applies even to a constant surface.",
+    "source": "The dispersion relation follows from the flat-surface operator in [Lannes2013](@cite). The linear step in [Clamond2007](@cite) uses the integrating factor of [Lawson1967](@cite).",
+    "use": "Call `linear(p, y, dt)` for the exact linear step from state `y` on problem `p`.",
+    "covers": ["linear"]
+  },
+  {
+    "key": "clamond-grue-explicit",
+    "name": "Explicit deep-water surface-flux approximations",
+    "equation": "\\begin{aligned} V_2 &= K\\psi - \\partial_x(\\eta u) - K(\\eta K\\psi) \\\\ V_3 &= V_2 - H(A_3(K\\psi)) \\\\ V_4 &= V_2 - H(A V_2 + B u) \\end{aligned}",
+    "symbols": [
+      ["η", "Surface elevation", "m"],
+      ["ψ", "Surface potential", "m²/s"],
+      ["x", "Horizontal coordinate", "m"],
+      ["u", "Derivative of the surface potential", "m/s"],
+      ["K", "Fourier multiplier by wavenumber magnitude", "1/m"],
+      ["H", "Hilbert transform with symbol +i sgn(k)", "1"],
+      ["A₃", "Integral operator for the cubic correction", "1"],
+      ["A", "Integral operator on the flux", "1"],
+      ["B", "Integral operator on the trace derivative", "1"],
+      ["V₂", "Quadratic approximation to the flux", "m/s"],
+      ["V₃", "Cubic approximation to the flux", "m/s"],
+      ["V₄", "Almost-quartic approximation to the flux", "m/s"]
+    ],
+    "describes": "Each formula gives the flux directly from the current traces. For a source x′, put r = x′ − x, D = (η(x′) − η(x))/r and s = ηₓ(x). The kernels of A₃, A and B are respectively a = D(D − s)/r, a/(1 + D²) and Da/(1 + D²). Integrate each kernel against its input at x′ with measure dx′/π over the line, including all periodic images.",
+    "assumes": "The surface is a smooth periodic graph over one horizontal coordinate in infinite depth. Use the continuous limit at coincident points.",
+    "suits": "Compare the three approximations on gentle waves before applying one to a steeper wave. The last formula inserts the quadratic flux once in the full kernel, retaining some higher powers of slope.",
+    "conserves": "Each periodic flux has zero mean because the outer derivatives and Fourier multipliers annihilate constants. This gives volume conservation without a guarantee of exact nonlinear energy conservation.",
+    "solutions": "All three formulas give the exact flat-surface flux Kψ at zero elevation. A spatially constant potential produces zero flux for every profile.",
+    "source": "The quadratic, cubic and almost-quartic formulas follow [Clamond2001](@cite), equations (3.1) to (3.3), expressed here in terms of the normal flux.",
+    "use": "For a deep-water line call `normal(p, y; approximation = :quadratic)`, replacing `:quadratic` by `:cubic` or `:quartic` as needed. Leave `tol = nothing` for an explicit calculation.",
+    "covers": ["quadratic", "cubic", "quartic"]
+  }
+]

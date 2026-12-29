@@ -1,0 +1,12 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+nx,quadrature,absolute
+8,staggered,0.00037477607342484287
+8,subtracted,0.0003740415382366691
+12,staggered,1.526575396870733e-6
+12,subtracted,1.7431616916585568e-7
+16,staggered,1.257110045727039e-6
+16,subtracted,5.414132298042773e-8
+24,staggered,8.179649438888603e-7
+24,subtracted,1.7201448043735468e-8
+32,staggered,6.063956610180554e-7
+32,subtracted,8.046538213513088e-9

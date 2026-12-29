@@ -1,0 +1,30 @@
+<!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
+
+# ClamondGrue.jl
+
+> Solve the exact periodic nonlinear surface gravity-wave equations in one and two horizontal dimensions across deep and finite flat-bed water in arbitrary floating-point precision, reconstruct exact subsurface velocities, accelerations, and dynamic pressures, and control steep-wave sharp-cutoff instability.
+
+Use Julia 1.10 or later with ClamondGrue in the active environment. Pass a concrete floating-point type `T <: AbstractFloat` (`Float32`, `Float64`, `Double64`, `BigFloat`) via `Grid(T, ...)` or `PeriodicBoxDomain` to set working precision (`GenericFFT` handles extended-precision transforms automatically). All equations are unit-homogeneous; standard physical units are metres, seconds, and kg/m³.
+
+```julia
+using ClamondGrue, WaterWaveBase
+box = PeriodicBoxDomain(2π, 64; depth = 1.0, gravity = 1.0, density = 1000.0)
+prob = ClamondGrueProblem(box; kernel = :cached, tol = 1e-12)
+x = nodes(prob)
+y = state(prob, 0.04 .* cos.(x), 0.03 .* sin.(x))
+evolve!(y, prob, 1.0; rtol = 1e-8)
+kin = subsurface_kinematics(prob, y, [(0.0, -0.5)])
+```
+
+Use `Grid` or `ClamondGrueProblem` to build 1D (`n::Int`) or 2D (`(nx, ny)`) periodic domains, `state` and `fields` to map between nodal arrays and dealiased spectral `State` objects (native Nyquist mode dropped), `normal` or `dirichlet_neumann` for the unnormalised flux `V = φ_z − ∇η · ∇φ`, `velocity` for surface `(U, w)`, `subsurface_velocity` and `subsurface_kinematics` for interior velocity, acceleration, and dynamic pressure (`-d ⩽ Z < η(X)` in 1D, `-d ⩽ Z < min(η)` in 2D), `rhs` and `diagnose` for evolution rates and solver diagnostics, `linear` for exact flat-surface wave propagation including zero-mode drift `ψ̂₀(t) = ψ̂₀(0) − g t η̂₀`, and `advance` or `WaterWaveBase.evolve!` (paired with `WaveTimeSteppers` integrators and `Relaxation`) for time integration. On steep 1D waves use `projection = :good`; on 2D crossing seas use `quadrature = :expanded, terms = 2, radius = g.lengths ./ 4` with `convolution = :auto` and `bed = :auto`.
+
+## Documentation and tutorials
+
+- [Overview and installation](README.md)
+- [Working guide and conventions](AGENTS.md)
+- [Verification matrix](VALIDATION.md)
+- [Tutorial 1: First waves, Nyquist erasure, and shifted depth](docs/src/tutorial-wave.md)
+- [Tutorial 2: Steep waves, sharp-cutoff instability, and relaxation](docs/src/tutorial-cutoff.md)
+- [Tutorial 3: Two-dimensional crossing seas, windows, and streaming](docs/src/tutorial-crossing.md)
+- [Tutorial 4: Arbitrary precision, cancellation guards, and subsurface flow](docs/src/tutorial-precision.md)
+- [Public exports](src/ClamondGrue.jl)
